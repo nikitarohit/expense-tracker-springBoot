@@ -86,11 +86,16 @@
                 list.innerHTML = "";
                 data.forEach(exp => {
                     const li = document.createElement("li");
-                    li.textContent = exp.title + " - " + exp.amount + " - " + exp.category;
+                    li.innerHTML = `
+                    ${exp.title} - ${exp.amount} - ${exp.category}
+                    <button onclick="deleteExpense(${exp.id})">Delete</button>
+                `;
                     list.appendChild(li);
                 });
             });
     }
+
+
 
     function addExpense() {
         const title = document.getElementById("title").value;
@@ -113,6 +118,15 @@
     }
 
     loadExpenses();
+
+    function deleteExpense(id) {
+        fetch(apiUrl + "/" + id, {
+            method: "DELETE"
+        }).then(() => {
+            loadExpenses();
+        });
+    }
+
 </script>
 </body>
 </html>
